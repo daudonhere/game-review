@@ -70,14 +70,17 @@ Frontend in a second terminal, from the repo root:
 ```bash
 cd game-frontend
 npm install
-API_BASE_URL=http://localhost:3001/api npm run dev
+cp .env.example .env.local
+npm run dev
 ```
 
 Then open http://localhost:3000. The backend is ready when
 http://localhost:3001/api/games returns JSON.
 
-Without `API_BASE_URL` the frontend falls back to built-in mock data so the
-UI stays fully functional on its own.
+`.env.local` is gitignored and holds `API_BASE_URL` for local runs. Without
+it (or with the variable unset) the frontend falls back to built-in mock
+data so the UI stays fully functional on its own. Docker deployments skip
+this file entirely and receive the variable from compose.
 
 ### Environment Variables
 

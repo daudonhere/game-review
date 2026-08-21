@@ -28,14 +28,17 @@ Open http://localhost:3000.
 ### Connecting the backend
 
 The app runs standalone on seed data by default. To consume the NestJS API
-instead, set the environment variable before starting:
+instead, copy the example env file and restart:
 
 ```bash
-API_BASE_URL=http://localhost:3001/api npm run dev
+cp .env.example .env.local
+npm run dev
 ```
 
-All API calls happen server side (RSC and server actions), so this variable
-is read at runtime and never baked into the client bundle.
+`.env.example` sets `API_BASE_URL=http://localhost:3001/api`. All API calls
+happen server side (RSC and server actions), so this variable is read at
+runtime and never baked into the client bundle. Docker deployments receive
+the variable from compose instead.
 
 ## Scripts
 
