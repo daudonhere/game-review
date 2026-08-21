@@ -100,10 +100,11 @@ Game                              Review
 
 ## 8. Quality & Testing
 
-- [ ] Unit tests — backend done (11 passing), frontend pending
-- [ ] E2E tests — backend done (12 passing), frontend flow pending
+- [x] Unit tests — backend (11 passing) & frontend (36 passing)
+- [x] E2E tests — backend API (12 passing) & frontend flow with Playwright
+      (3 passing: browse list → open detail → submit review)
 - [x] All code passes `tsc --noEmit` and lint (frontend & backend)
-- [ ] Test coverage for all public functions (backend covered, frontend pending)
+- [ ] Test coverage for all public functions
 
 ## 9. Deliverables
 
@@ -129,8 +130,8 @@ Game                              Review
    tests, Swagger docs at /api/docs
 3. [x] **Frontend** — list & detail pages, review form, API integration,
    theming (incl. pagination, Orbitron/Poppins fonts, hidden scrollbar)
-4. **Testing** — backend done (unit + e2e), add frontend unit + e2e tests,
-   ensure all tests pass across both apps
+4. [x] **Testing** — backend (unit + e2e) and frontend (unit + e2e with
+   Playwright), all tests pass across both apps
 5. **Dockerize** — Dockerfile + docker-compose, verify single-command run
 6. **Docs** — complete README
 
