@@ -30,7 +30,7 @@ The app runs standalone on seed data by default. To consume the NestJS API
 instead, set the environment variable before starting:
 
 ```bash
-NEXT_PUBLIC_API_URL=http://localhost:3001/api npm run dev
+API_BASE_URL=http://localhost:3001/api npm run dev
 ```
 
 ## Scripts

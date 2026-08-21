@@ -1,0 +1,36 @@
+services:
+  backend:
+    build: ./game-backend
+    container_name: game-review-api
+    ports:
+      - "3001:3001"
+    environment:
+      PORT: 3001
+    volumes:
+      - backend-data:/app/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:3001/api/games"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+  frontend:
+    build: ./game-frontend
+    container_name: game-review-web
+    ports:
+      - "3000:3000"
+    environment:
+      API_BASE_URL: http://backend:3001/api
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:3000/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  backend-data:

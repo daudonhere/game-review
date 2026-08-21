@@ -94,8 +94,8 @@ Game                              Review
 - [x] NFR-1: Frontend & backend are separate components talking over REST
 - [x] NFR-2: Business logic is separated from the HTTP layer (backend)
 - [x] NFR-3: The app has a build step (npm scripts)
-- [ ] NFR-4: Dockerized — frontend & backend runnable with a single command
-      (`docker compose up`)
+- [x] NFR-4: Dockerized — frontend & backend runnable with a single command
+      (`docker compose up --build`)
 - [x] NFR-5: No external database
 
 ## 8. Quality & Testing
@@ -109,7 +109,8 @@ Game                              Review
 ## 9. Deliverables
 
 - [x] Source code for frontend & backend
-- [ ] `Dockerfile` per app + `docker-compose.yml`
+- [x] `Dockerfile` per app + `compose.yml` (verified with
+      `docker compose up --build`, both containers healthy)
 - [ ] `README.md` covering:
   - How to build & run (single command: `docker compose up`)
   - How to run tests
@@ -132,7 +133,8 @@ Game                              Review
    theming (incl. pagination, Orbitron/Poppins fonts, hidden scrollbar)
 4. [x] **Testing** — backend (unit + e2e) and frontend (unit + e2e with
    Playwright), all tests pass across both apps
-5. **Dockerize** — Dockerfile + docker-compose, verify single-command run
+5. [x] **Dockerize** — Dockerfile per app + compose.yml, single-command run
+   verified end to end (build, healthchecks, review flow)
 6. **Docs** — complete README
 
 > If anything is unclear: make the best guess, document it in the README,

@@ -7,7 +7,7 @@ import {
 } from "./mock-data";
 
 function apiBaseUrl(): string | undefined {
-  return process.env.NEXT_PUBLIC_API_URL;
+  return process.env.API_BASE_URL;
 }
 
 function apiUrl(path: string): string {
