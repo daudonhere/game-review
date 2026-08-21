@@ -1,8 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { BackButton } from "@/components/layout/back-button";
 import { ReviewForm } from "@/components/review/review-form";
 import { ReviewList } from "@/components/review/review-list";
 import { StarRating } from "@/components/review/star-rating";
@@ -37,13 +36,7 @@ export default async function GameDetailPage({
 
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 sm:py-8">
-      <Link
-        href="/"
-        className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
-      >
-        <ArrowLeft className="size-4" aria-hidden />
-        Back to all games
-      </Link>
+      <BackButton label="Back to all games" />
 
       <section className="glass overflow-hidden rounded-xl">
         <div className="flex flex-col gap-5 p-4 sm:flex-row sm:p-6">

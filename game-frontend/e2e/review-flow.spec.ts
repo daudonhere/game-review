@@ -34,15 +34,26 @@ test("browse the catalog, open a game, and submit a review", async ({
   await expect(page.getByText(reviewText)).toBeVisible();
 });
 
-test("pagination navigates between catalog pages", async ({ page }) => {
+test("opening a game from page 3 and going back stays on page 3", async ({
+  page,
+}) => {
   await page.goto("/");
-
   await expect(page.getByRole("heading", { name: "Elden Ring" })).toBeVisible();
+
   await page.goto("/?page=3");
   await expect(page.getByRole("heading", { name: "Portal 2" })).toBeVisible();
 
-  await page.getByLabel("Page 1").click();
-  await expect(page.getByRole("heading", { name: "Elden Ring" })).toBeVisible();
+  await page
+    .getByRole("link", { name: /view details and reviews for portal 2/i })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Portal 2", level: 1 }),
+  ).toBeVisible();
+
+  await page.getByRole("button", { name: /back to all games/i }).click();
+
+  await expect(page).toHaveURL(/\/\?page=3$/);
+  await expect(page.getByRole("heading", { name: "Portal 2" })).toBeVisible();
 });
 
 test("unknown game ids show the not found page", async ({ page }) => {
