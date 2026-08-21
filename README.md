@@ -1,2 +1,124 @@
-# game-review
-A web based simple game review. 
+# Game Review
+
+A full stack web app for browsing games and sharing reviews. Visitors can
+explore a catalog of ten seeded games, read community reviews with average
+ratings, and submit their own rating from 1 to 5 stars.
+
+| Part     | Tech                                                              |
+| -------- | ----------------------------------------------------------------- |
+| Frontend | Next.js 16, React 19, TypeScript, Tailwind CSS v4, shadcn/ui      |
+| Backend  | NestJS 11, TypeScript, class-validator, Swagger                   |
+| Storage  | JSON file persistence with automatic seeding                      |
+| Testing  | Vitest + Testing Library, Playwright, Jest, Supertest             |
+| Infra    | Docker multi stage images, Docker Compose with healthchecks       |
+
+## Repository Layout
+
+```
+game-review/
+├── compose.yml            Single command orchestration
+├── game-frontend/         Next.js app (port 3000)
+└── game-backend/          NestJS API (port 3001, prefix /api)
+```
+
+## Quick Start with Docker
+
+```bash
+docker compose up --build
+```
+
+Then open:
+
+| Service    | URL                            |
+| ---------- | ------------------------------ |
+| Web app    | http://localhost:3000          |
+| REST API   | http://localhost:3001/api/games|
+| Swagger UI | http://localhost:3001/api/docs |
+
+Stop the stack with `docker compose down`. Review data survives restarts in
+the `backend-data` volume; add `-v` to wipe it.
+
+## Local Development
+
+Backend:
+
+```bash
+cd game-backend
+npm install
+npm run start:dev
+```
+
+Frontend (in a second terminal):
+
+```bash
+cd game-frontend
+npm install
+API_BASE_URL=http://localhost:3001/api npm run dev
+```
+
+Without `API_BASE_URL` the frontend falls back to built-in mock data so the
+UI stays fully functional on its own.
+
+### Environment Variables
+
+| Variable        | App      | Default              | Purpose                          |
+| --------------- | -------- | -------------------- | -------------------------------- |
+| `API_BASE_URL`  | frontend | unset (mock data)    | Base URL of the NestJS API       |
+| `DATA_FILE_PATH`| backend  | `data/db.json`       | JSON storage location            |
+| `PORT`          | backend  | `3001`               | HTTP port                        |
+
+## Testing
+
+All 62 tests pass across both apps.
+
+| Suite                  | Command (inside each app) | Count |
+| ---------------------- | ------------------------- | ----- |
+| Backend unit (Jest)    | `npm test`                | 11    |
+| Backend e2e (Supertest)| `npm run test:e2e`        | 12    |
+| Frontend unit (Vitest) | `npm test`                | 36    |
+| Frontend e2e (Playwright)| `npm run test:e2e`      | 3     |
+
+The Playwright run boots both servers automatically with an isolated backend
+data file, so it never touches your local data.
+
+## API Summary
+
+| Method | Path                          | Description               |
+| ------ | ----------------------------- | ------------------------- |
+| GET    | `/api/games`                  | List all games            |
+| GET    | `/api/games/:id`              | Game detail               |
+| GET    | `/api/games/:id/reviews`      | Reviews for a game        |
+| POST   | `/api/games/:id/reviews`      | Create a review           |
+
+Interactive docs live at `/api/docs`.
+
+## Technical Decisions and Assumptions
+
+- **JSON file storage** instead of a database, as allowed by the brief. A
+  `StorageService` wraps all reads and writes so swapping in Postgres later
+  only touches one module.
+- **Server side data fetching only.** Every API call happens in React Server
+  Components or server actions, so `API_BASE_URL` is a plain runtime env var
+  and containers never rebuild just to change the API URL.
+- **ISR with instant revalidation.** Detail pages cache for 60 seconds, and
+  submitting a review calls `revalidatePath` so the author sees it instantly.
+- **Validation on both sides.** class-validator guards the API while zod plus
+  shared helpers guard the form.
+- **Ratings are integers from 1 to 5**, enforced end to end.
+- **Dark only glassmorphism theme** with Orbitron for headings and Poppins
+  for body text, matching the requested visual direction.
+
+## What Would Be Improved With More Time
+
+- Real database (Postgres plus Prisma) behind the same service interfaces
+- Authentication so users can edit or delete their own reviews
+- Search, genre filter, and sorting for the catalog
+- Rate limiting and spam protection on the review endpoint
+- CI pipeline running lint, typecheck, and every test suite on push
+- Coverage thresholds wired into the test scripts
+
+## Not Completed
+
+- Test coverage gating (suites exist and pass, thresholds not enforced)
+- Everything else listed under Out of Scope in `TODO.md`: accounts, external
+  database, pixel perfect design polish

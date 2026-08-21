@@ -111,8 +111,8 @@ Game                              Review
 - [x] Source code for frontend & backend
 - [x] `Dockerfile` per app + `compose.yml` (verified with
       `docker compose up --build`, both containers healthy)
-- [ ] `README.md` covering:
-  - How to build & run (single command: `docker compose up`)
+- [x] `README.md` covering:
+  - How to build & run (single command: `docker compose up --build`)
   - How to run tests
   - Notes on technical decisions & assumptions
   - What would be improved with more time
@@ -135,7 +135,8 @@ Game                              Review
    Playwright), all tests pass across both apps
 5. [x] **Dockerize** — Dockerfile per app + compose.yml, single-command run
    verified end to end (build, healthchecks, review flow)
-6. **Docs** — complete README
+6. [x] **Docs** — root README with run, test, decisions, and gaps; per app
+   READMEs rewritten for the project
 
 > If anything is unclear: make the best guess, document it in the README,
 > and keep going.
