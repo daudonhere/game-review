@@ -8,17 +8,27 @@ what others think about a game.
 
 ## 2. Architecture
 
+Both apps ship as Docker containers orchestrated by `compose.yml`. The
+frontend talks to the backend exclusively from the server side (RSC and
+server actions) using `API_BASE_URL`, which defaults to the compose service
+name `http://backend:3001/api`.
+
 ```
-┌─────────────┐        REST/JSON        ┌─────────────┐
-│  Frontend   │ ──────────────────────▶ │   Backend   │
-│  Next.js    │ ◀────────────────────── │   NestJS    │
-│  :3000      │                         │  :3001      │
-└─────────────┘                         └──────┬──────┘
-                                               │
-                                        ┌──────▼──────┐
-                                        │ SQLite/JSON │
-                                        │ (local file)│
-                                        └─────────────┘
+┌──────────────────── Docker Compose ────────────────────┐
+│                                                        │
+│  ┌─────────────┐    REST/JSON     ┌─────────────┐      │
+│  │  Frontend   │ ───────────────▶ │   Backend   │      │
+│  │  Next.js    │ ◀─────────────── │   NestJS    │      │
+│  │  :3000      │   server side    │  :3001      │      │
+│  └─────────────┘                  └──────┬──────┘      │
+│        ▲                                 │             │
+│        │ HTTP                            ▼             │
+│  ┌─────┴─────┐                    ┌─────────────┐      │
+│  │  Browser  │                    │  JSON file  │      │
+│  └───────────┘                    │  db.json in │      │
+│                                   │ named volume│      │
+│                                   └─────────────┘      │
+└────────────────────────────────────────────────────────┘
 ```
 
 - Frontend and backend are fully separated (`game-frontend/`, `game-backend/`)
