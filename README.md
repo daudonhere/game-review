@@ -21,6 +21,21 @@ game-review/
 └── game-backend/          NestJS API (port 3001, prefix /api)
 ```
 
+## Running From a Fresh Clone
+
+```bash
+git clone git@github.com:daudonhere/game-review.git
+cd game-review
+docker compose up --build
+```
+
+That is everything. Compose builds both images, starts the API on port 3001
+and the web app on port 3000, seeds the data file on first boot, and waits
+for healthchecks before serving traffic.
+
+Prefer running without Docker? Skip to Local Development below and run each
+app in its own terminal.
+
 ## Quick Start with Docker
 
 ```bash
@@ -40,7 +55,9 @@ the `backend-data` volume; add `-v` to wipe it.
 
 ## Local Development
 
-Backend:
+Requires Node.js 20+ and npm. From the repo root:
+
+Backend first:
 
 ```bash
 cd game-backend
@@ -48,13 +65,16 @@ npm install
 npm run start:dev
 ```
 
-Frontend (in a second terminal):
+Frontend in a second terminal, from the repo root:
 
 ```bash
 cd game-frontend
 npm install
 API_BASE_URL=http://localhost:3001/api npm run dev
 ```
+
+Then open http://localhost:3000. The backend is ready when
+http://localhost:3001/api/games returns JSON.
 
 Without `API_BASE_URL` the frontend falls back to built-in mock data so the
 UI stays fully functional on its own.
