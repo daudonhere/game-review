@@ -102,7 +102,44 @@ All 62 tests pass across both apps.
 | Frontend e2e (Playwright)| `npm run test:e2e`      | 3     |
 
 The Playwright run boots both servers automatically with an isolated backend
-data file, so it never touches your local data.
+data file, so it never touches your local data. Run the suites from inside
+`game-backend` or `game-frontend` respectively.
+
+### What Each Suite Covers
+
+**Backend unit (Jest)**
+
+- Games service: lists every game, finds by id, throws NotFound for unknown ids
+- Reviews service: filters reviews per game, creates and persists reviews,
+  trims whitespace, rejects unknown games
+- Storage service: seeds the JSON file on first run, keeps existing data on
+  later runs, returns defensive copies
+
+**Backend e2e (Supertest, real HTTP against the app)**
+
+- Full request/response cycle for all four endpoints, including 404 handling
+- Validation errors return 400: rating outside 1 to 5, text shorter than ten
+  characters, missing reviewer name
+- Unknown properties are stripped from payloads
+- Created reviews are immediately readable afterwards
+
+**Frontend unit (Vitest + Testing Library)**
+
+- Form validation: required fields, rating boundaries, minimum text length,
+  multiple errors collected at once
+- Rating helpers: averages, fractional values, date formatting, avatar initials
+- API client: mock fallback without `API_BASE_URL`, REST mode with fetch
+  stubbing, graceful null on failures, correct POST payload
+- StarRating: accessible labels, clamping, base plus fill layers
+- GameGrid: card rendering, average rating and review count, letter placeholder
+- ReviewForm: renders fields, submits entered values, shows the success state
+
+**Frontend e2e (Playwright, real browsers)**
+
+- Browse the catalog, open a game, submit a review through the form, see it
+  appear instantly
+- Paginate to page 3, open a game from there, navigate back to page 1
+- Unknown game ids render the styled not found page
 
 ## API Summary
 
