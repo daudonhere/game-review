@@ -11,10 +11,6 @@ export type ReviewValidationResult =
   | { valid: true; data: ReviewInput }
   | { valid: false; errors: Partial<Record<keyof ReviewInput, string>> };
 
-/**
- * Single source of truth for review validation, shared by the server action
- * and (later) mirrored by the backend so both sides enforce the same rules.
- */
 export function validateReviewInput(
   raw: Pick<ReviewInput, "reviewerName" | "rating" | "text">,
 ): ReviewValidationResult {

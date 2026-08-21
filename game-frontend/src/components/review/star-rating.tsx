@@ -2,7 +2,6 @@ import { Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface StarRatingProps {
-  /** Rating value, may be fractional for display (e.g. 4.5). */
   value: number;
   size?: "sm" | "md" | "lg";
   className?: string;
@@ -14,10 +13,6 @@ const SIZE_CLASSES = {
   lg: "size-6",
 } as const;
 
-/**
- * Read-only star rating display with fractional fill support.
- * Rendered as five gray stars with a clipped golden overlay.
- */
 export function StarRating({ value, size = "md", className }: StarRatingProps) {
   const clamped = Math.min(5, Math.max(0, value));
   const fillPercent = (clamped / 5) * 100;

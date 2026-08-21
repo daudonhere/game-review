@@ -82,32 +82,33 @@ Game                              Review
 
 ## 6. Functional Requirements
 
-- [ ] FR-1: Display a list of games (required: title; optional: platform, genre)
-- [ ] FR-2: Clicking a game shows its details and all of its reviews
-- [ ] FR-3: A review contains text, reviewer name, and rating (1–5 stars)
-- [ ] FR-4: Users can submit a new review through the app
-- [ ] FR-5: New reviews appear immediately without restarting the app
-- [ ] FR-6: Seed example data (a few games + reviews) so the app is not empty
+- [x] FR-1: Display a list of games (required: title; optional: platform, genre)
+- [x] FR-2: Clicking a game shows its details and all of its reviews
+- [x] FR-3: A review contains text, reviewer name, and rating (1–5 stars)
+- [x] FR-4: Users can submit a new review through the app
+- [x] FR-5: New reviews appear immediately without restarting the app
+- [x] FR-6: Seed example data (a few games + reviews) so the app is not empty
 
 ## 7. Non-Functional Requirements
 
 - [ ] NFR-1: Frontend & backend are separate components talking over REST
+      (frontend REST client done, backend pending)
 - [ ] NFR-2: Business logic is separated from the HTTP layer (backend)
-- [ ] NFR-3: The app has a build step (npm scripts)
+- [x] NFR-3: The app has a build step (npm scripts)
 - [ ] NFR-4: Dockerized — frontend & backend runnable with a single command
       (`docker compose up`)
-- [ ] NFR-5: No external database
+- [x] NFR-5: No external database
 
 ## 8. Quality & Testing
 
 - [ ] Unit tests — backend (service layer) & frontend (components/utils)
 - [ ] E2E tests — main flow: browse list → open detail → submit review
-- [ ] All code passes `tsc --noEmit` and lint
+- [x] All code passes `tsc --noEmit` and lint (frontend)
 - [ ] Test coverage for all public functions
 
 ## 9. Deliverables
 
-- [ ] Source code for frontend & backend
+- [ ] Source code for frontend & backend (frontend done, backend pending)
 - [ ] `Dockerfile` per app + `docker-compose.yml`
 - [ ] `README.md` covering:
   - How to build & run (single command: `docker compose up`)
@@ -125,8 +126,10 @@ Game                              Review
 ## 11. Milestones
 
 1. **Setup** — scaffold NestJS API + Next.js app, configure lint/tsc/tests
+   (frontend done, backend pending)
 2. **Backend** — Game & Review models, CRUD endpoints, seed data, unit tests
-3. **Frontend** — list & detail pages, review form, API integration, theming
+3. [x] **Frontend** — list & detail pages, review form, API integration,
+   theming (incl. pagination, Orbitron/Poppins fonts, hidden scrollbar)
 4. **Testing** — e2e tests, ensure all tests pass
 5. **Dockerize** — Dockerfile + docker-compose, verify single-command run
 6. **Docs** — complete README

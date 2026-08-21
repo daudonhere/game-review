@@ -6,15 +6,6 @@ import {
   mockGetReviewsByGame,
 } from "./mock-data";
 
-/**
- * REST client for the game-review backend.
- *
- * When NEXT_PUBLIC_API_URL is configured, requests go to the NestJS API.
- * Otherwise the app falls back to the in-memory mock repository so the
- * frontend runs standalone. This keeps a single call-site per endpoint,
- * so switching to the real backend requires no component changes.
- */
-
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
 function apiUrl(path: string): string {

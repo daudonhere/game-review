@@ -9,7 +9,7 @@ export default function NotFound() {
         <Gamepad2 className="size-8" aria-hidden />
       </span>
       <h1 className="font-heading text-2xl font-bold sm:text-3xl">
-        Game over — page not found
+        Game over. Page not found
       </h1>
       <p className="max-w-md text-muted-foreground">
         The page you are looking for doesn&apos;t exist or has been removed.

@@ -10,7 +10,6 @@ import { submitReview } from "./actions";
 import { getGameById, getGames, getReviewsByGame } from "@/lib/api/client";
 import { averageRating } from "@/lib/ratings";
 
-// Incremental Static Regeneration: refresh at most once per minute.
 export const revalidate = 60;
 
 export async function generateStaticParams() {

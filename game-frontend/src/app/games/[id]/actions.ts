@@ -38,7 +38,6 @@ export async function submitReview(
     };
   }
 
-  // Bust the ISR cache so the new review appears immediately for everyone.
   revalidatePath(`/games/${gameId}`);
   revalidatePath("/");
 

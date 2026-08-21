@@ -11,10 +11,8 @@ export interface Review {
   id: string;
   gameId: string;
   reviewerName: string;
-  /** Rating from 1 to 5 stars. */
   rating: number;
   text: string;
-  /** ISO 8601 date string. */
   createdAt: string;
 }
 

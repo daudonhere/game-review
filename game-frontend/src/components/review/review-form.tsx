@@ -27,8 +27,6 @@ export function ReviewForm({ gameId, onSubmit }: ReviewFormProps) {
   const [prevStatus, setPrevStatus] = useState(state.status);
   const [successCount, setSuccessCount] = useState(0);
 
-  // Adjusting state during render is the React-recommended alternative
-  // to doing it in an effect. Remounting the fields via `key` resets them.
   if (state.status !== prevStatus) {
     setPrevStatus(state.status);
     if (state.status === "success") setSuccessCount((count) => count + 1);
@@ -73,7 +71,7 @@ function ReviewFormFields({
       <div>
         <h3 className="font-heading text-lg font-semibold">Write a review</h3>
         <p className="text-sm text-muted-foreground">
-          Share your experience — your review appears instantly.
+          Share your experience. Your review appears instantly.
         </p>
       </div>
 

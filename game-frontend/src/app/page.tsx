@@ -1,16 +1,34 @@
 import { GameGrid } from "@/components/game/game-grid";
+import { Pagination } from "@/components/layout/pagination";
 import { getGames, getReviewsByGame } from "@/lib/api/client";
 
-// Incremental Static Regeneration: refresh at most once per minute.
 export const revalidate = 60;
 
-export default async function HomePage() {
+const PAGE_SIZE = 4;
+
+interface HomePageProps {
+  searchParams: Promise<{ page?: string }>;
+}
+
+export default async function HomePage({ searchParams }: HomePageProps) {
+  const { page } = await searchParams;
   const games = await getGames();
+
+  const totalPages = Math.max(1, Math.ceil(games.length / PAGE_SIZE));
+  const currentPage = Math.min(
+    totalPages,
+    Math.max(1, Number(page) || 1),
+  );
+  const visibleGames = games.slice(
+    (currentPage - 1) * PAGE_SIZE,
+    currentPage * PAGE_SIZE,
+  );
+
   const reviewsLists = await Promise.all(
-    games.map((game) => getReviewsByGame(game.id)),
+    visibleGames.map((game) => getReviewsByGame(game.id)),
   );
   const reviewsByGame = Object.fromEntries(
-    games.map((game, index) => [game.id, reviewsLists[index] ?? []]),
+    visibleGames.map((game, index) => [game.id, reviewsLists[index] ?? []]),
   );
 
   return (
@@ -23,14 +41,16 @@ export default async function HomePage() {
           </span>
         </h1>
         <p className="mt-2 text-muted-foreground sm:text-lg">
-          Browse the library, rate what you&apos;ve played, and see what the
+          Browse the library, rate what you have played, and see what the
           community thinks.
         </p>
       </section>
 
       <section aria-label="Game catalog">
-        <GameGrid games={games} reviewsByGame={reviewsByGame} />
+        <GameGrid games={visibleGames} reviewsByGame={reviewsByGame} />
       </section>
+
+      <Pagination currentPage={currentPage} totalPages={totalPages} basePath="/" />
     </div>
   );
 }
