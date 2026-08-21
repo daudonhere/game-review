@@ -27,12 +27,11 @@ export default async function GameDetailPage({
   params,
 }: PageProps<"/games/[id]">) {
   const { id } = await params;
-  const [game, reviews] = await Promise.all([
-    getGameById(id),
-    getReviewsByGame(id),
-  ]);
+  const game = await getGameById(id);
 
   if (!game) notFound();
+
+  const reviews = await getReviewsByGame(id);
 
   const average = averageRating(reviews);
 

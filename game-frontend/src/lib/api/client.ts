@@ -6,10 +6,12 @@ import {
   mockGetReviewsByGame,
 } from "./mock-data";
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
+function apiBaseUrl(): string | undefined {
+  return process.env.NEXT_PUBLIC_API_URL;
+}
 
 function apiUrl(path: string): string {
-  return `${API_BASE_URL}${path}`;
+  return `${apiBaseUrl()}${path}`;
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -24,12 +26,12 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export async function getGames(): Promise<Game[]> {
-  if (!API_BASE_URL) return mockGetGames();
+  if (!apiBaseUrl()) return mockGetGames();
   return request<Game[]>("/games");
 }
 
 export async function getGameById(id: string): Promise<Game | null> {
-  if (!API_BASE_URL) return mockGetGameById(id);
+  if (!apiBaseUrl()) return mockGetGameById(id);
   try {
     return await request<Game>(`/games/${id}`);
   } catch {
@@ -38,7 +40,7 @@ export async function getGameById(id: string): Promise<Game | null> {
 }
 
 export async function getReviewsByGame(gameId: string): Promise<Review[]> {
-  if (!API_BASE_URL) return mockGetReviewsByGame(gameId);
+  if (!apiBaseUrl()) return mockGetReviewsByGame(gameId);
   return request<Review[]>(`/games/${gameId}/reviews`);
 }
 
@@ -46,7 +48,7 @@ export async function createReview(
   gameId: string,
   input: ReviewInput,
 ): Promise<Review> {
-  if (!API_BASE_URL) return mockCreateReview(gameId, input);
+  if (!apiBaseUrl()) return mockCreateReview(gameId, input);
   return request<Review>(`/games/${gameId}/reviews`, {
     method: "POST",
     body: JSON.stringify(input),

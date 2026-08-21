@@ -91,9 +91,8 @@ Game                              Review
 
 ## 7. Non-Functional Requirements
 
-- [ ] NFR-1: Frontend & backend are separate components talking over REST
-      (frontend REST client done, backend pending)
-- [ ] NFR-2: Business logic is separated from the HTTP layer (backend)
+- [x] NFR-1: Frontend & backend are separate components talking over REST
+- [x] NFR-2: Business logic is separated from the HTTP layer (backend)
 - [x] NFR-3: The app has a build step (npm scripts)
 - [ ] NFR-4: Dockerized — frontend & backend runnable with a single command
       (`docker compose up`)
@@ -101,14 +100,14 @@ Game                              Review
 
 ## 8. Quality & Testing
 
-- [ ] Unit tests — backend (service layer) & frontend (components/utils)
-- [ ] E2E tests — main flow: browse list → open detail → submit review
-- [x] All code passes `tsc --noEmit` and lint (frontend)
-- [ ] Test coverage for all public functions
+- [ ] Unit tests — backend done (11 passing), frontend pending
+- [ ] E2E tests — backend done (12 passing), frontend flow pending
+- [x] All code passes `tsc --noEmit` and lint (frontend & backend)
+- [ ] Test coverage for all public functions (backend covered, frontend pending)
 
 ## 9. Deliverables
 
-- [ ] Source code for frontend & backend (frontend done, backend pending)
+- [x] Source code for frontend & backend
 - [ ] `Dockerfile` per app + `docker-compose.yml`
 - [ ] `README.md` covering:
   - How to build & run (single command: `docker compose up`)
@@ -125,12 +124,13 @@ Game                              Review
 
 ## 11. Milestones
 
-1. **Setup** — scaffold NestJS API + Next.js app, configure lint/tsc/tests
-   (frontend done, backend pending)
-2. **Backend** — Game & Review models, CRUD endpoints, seed data, unit tests
+1. [x] **Setup** — scaffold NestJS API + Next.js app, configure lint/tsc/tests
+2. [x] **Backend** — Game & Review models, CRUD endpoints, seed data, unit
+   tests, Swagger docs at /api/docs
 3. [x] **Frontend** — list & detail pages, review form, API integration,
    theming (incl. pagination, Orbitron/Poppins fonts, hidden scrollbar)
-4. **Testing** — e2e tests, ensure all tests pass
+4. **Testing** — backend done (unit + e2e), add frontend unit + e2e tests,
+   ensure all tests pass across both apps
 5. **Dockerize** — Dockerfile + docker-compose, verify single-command run
 6. **Docs** — complete README
 
